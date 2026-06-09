@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+static/outputs/*
+static/uploads/*
+.env
+venv/
+models/
+*.pt
+*.pth
+*.zip
+*.bin
+*.safetensors
+ffmpeg.exe

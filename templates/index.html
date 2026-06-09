@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multimodal AI Inference Studio</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#00f0ff',
+            primaryHover: '#00c3d9',
+            secondary: '#0a84ff',
+            darkBg: '#020617',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="bg-darkBg text-gray-200 h-screen overflow-hidden flex selection:bg-primary selection:text-black">
+
+  <div class="fixed inset-0 pointer-events-none z-0 opacity-[0.03] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIi8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiM2NjYiLz4KPC9zdmc+')]"></div>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 flex flex-col h-full overflow-hidden relative z-10">
+    
+    <header class="h-16 glass-panel border-x-0 border-t-0 rounded-none flex items-center justify-between px-6 z-20 bg-black/20 backdrop-blur-md">
+      <div class="flex items-center gap-4">
+        <h2 class="text-lg font-bold text-white tracking-wide flex items-center">
+          <span id="current-page-title">Dashboard</span>
+        </h2>
+      </div>
+    </header>
+
+    <div class="flex-1 overflow-y-auto p-6 lg:p-8 scroll-smooth" id="scroll-container">
+      
+      <!-- DASHBOARD OVERVIEW -->
+      <section id="dashboard" class="app-section max-w-6xl mx-auto space-y-6">
+        <div class="glass-panel p-12 flex flex-col items-center justify-center text-center relative overflow-hidden mb-6 mt-10">
+          <div class="absolute -right-20 -top-20 w-64 h-64 bg-secondary/20 rounded-full blur-3xl"></div>
+          <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+          <img src="/static/Arenesha-Logo.png" alt="Arenesha AI Logo" class="w-48 h-auto mb-6 drop-shadow-[0_0_15px_rgba(0,240,255,0.3)]">
+          <h1 class="text-5xl font-bold text-white mb-4 tracking-widest uppercase">Inference Studio</h1>
+          <p class="text-gray-400 max-w-2xl text-lg">Pure inference playground. Deploy and test local Vision, Speech, and Language models instantly.</p>
+        </div>
+
+        <h3 class="text-sm font-semibold text-primary uppercase tracking-widest mb-2"><i class="fas fa-cube mr-2"></i> Inference Modules</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-panel p-6 hover:-translate-y-1 cursor-pointer group transition-transform" onclick="window.switchSection('yolo-ai')">
+            <div class="w-12 h-12 rounded-xl bg-red-400/10 border border-red-400/20 flex items-center justify-center mb-4 group-hover:bg-red-400/20 transition-colors">
+              <i class="fas fa-crosshairs text-2xl text-red-400"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">YOLO Engine</h3>
+            <p class="text-xs text-gray-400">Real-time object detection stream.</p>
+          </div>
+          <div class="glass-panel p-6 hover:-translate-y-1 cursor-pointer group transition-transform" onclick="window.switchSection('vision-ai')">
+            <div class="w-12 h-12 rounded-xl bg-secondary/10 border border-secondary/20 flex items-center justify-center mb-4 group-hover:bg-secondary/20 transition-colors">
+              <i class="fas fa-eye text-2xl text-secondary"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Vision Engine</h3>
+            <p class="text-xs text-gray-400">BLIP, ResNet, and MobileNet analysis.</p>
+          </div>
+          <div class="glass-panel p-6 hover:-translate-y-1 cursor-pointer group transition-transform" onclick="window.switchSection('speech-ai')">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+              <i class="fas fa-microphone text-2xl text-primary"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Speech Engine</h3>
+            <p class="text-xs text-gray-400">Whisper audio transcription processing.</p>
+          </div>
+          <div class="glass-panel p-6 hover:-translate-y-1 cursor-pointer group transition-transform" onclick="window.switchSection('llm-ai')">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-4 group-hover:bg-purple-500/20 transition-colors">
+              <i class="fas fa-robot text-2xl text-purple-400"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Language Engine</h3>
+            <p class="text-xs text-gray-400">TinyLLaMA local chat assistant.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE: YOLO -->
+      <section id="yolo-ai" class="app-section hidden max-w-6xl mx-auto space-y-6">
+        <div class="glass-panel p-4 px-6 flex items-center justify-between mb-6">
+          <div class="flex items-center gap-3">
+            <button onclick="window.switchSection('dashboard')" class="text-gray-400 hover:text-white mr-2 transition-colors" title="Back to Home"><i class="fas fa-arrow-left text-xl"></i></button>
+            <i class="fas fa-crosshairs text-red-400 text-xl"></i>
+            <h2 class="text-lg font-bold text-white">YOLO Object Detection</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-4 space-y-6">
+            <div class="glass-panel p-6 relative overflow-hidden">
+              <div class="absolute top-0 left-0 w-full h-1 bg-red-400/50"></div>
+              <h3 class="text-sm font-bold text-white mb-4"><i class="fas fa-video mr-2 text-red-400"></i> Object Detection</h3>
+              
+              <form id="yolo-form" class="space-y-4">
+                <div class="space-y-1.5 border border-red-400/20 p-3 rounded-lg bg-red-400/5">
+                  <label class="text-xs font-bold text-red-400">1. Pretrained Weights (.pt or .zip) (REQUIRED)</label>
+                  <input type="file" id="yolo-model" name="model" accept=".pt,.zip" required class="input-field text-sm border-red-400/30">
+                  <p class="text-[10px] text-gray-400 mt-1">You must upload your custom YOLO model.</p>
+                </div>
+
+                <div class="space-y-1.5 border border-white/10 p-3 rounded-lg bg-white/5">
+                  <label class="text-xs font-bold text-gray-300">2. Input Image (Optional for Image Inference)</label>
+                  <input type="file" id="yolo-image" name="image" accept="image/*" class="input-field text-sm">
+                </div>
+                
+                <div class="flex flex-col gap-3 mt-4">
+                  <button type="button" id="yolo-image-btn" class="btn-secondary flex-1 flex items-center justify-center py-2.5">
+                    <div id="yolo-img-spinner" class="spinner mr-2 hidden"></div>
+                    <i class="fas fa-image mr-2"></i> Detect in Image
+                  </button>
+                  <div class="relative flex items-center py-1">
+                      <div class="flex-grow border-t border-white/10"></div>
+                      <span class="flex-shrink-0 mx-4 text-gray-500 text-xs">OR</span>
+                      <div class="flex-grow border-t border-white/10"></div>
+                  </div>
+                  <div class="flex gap-2">
+                      <button type="button" id="yolo-start-btn" class="btn-primary flex-1 bg-red-500 flex items-center justify-center py-2.5">
+                        <i class="fas fa-play mr-2"></i> Start Stream
+                      </button>
+                      <button type="button" id="yolo-stop-btn" class="btn-danger flex-1 flex items-center justify-center py-2.5 hidden">
+                        <i class="fas fa-stop mr-2"></i> Stop Stream
+                      </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col">
+            <div class="glass-panel flex-1 p-6 flex flex-col relative overflow-hidden min-h-[400px]">
+              <h3 class="text-sm font-bold text-white mb-4 border-b border-white/10 pb-2">Live Detection Feed</h3>
+              <div class="flex-1 bg-[#050505] rounded-lg flex items-center justify-center overflow-hidden border border-white/5 p-2 relative">
+                <img id="video-feed" class="w-full h-full object-contain hidden" />
+                <p id="yolo-placeholder" class="text-xs text-gray-500">Camera is offline</p>
+                <div id="yolo-spinner" class="spinner absolute hidden"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE: VISION AI -->
+      <section id="vision-ai" class="app-section hidden max-w-6xl mx-auto space-y-6">
+        <div class="glass-panel p-4 px-6 flex items-center justify-between mb-6">
+          <div class="flex items-center gap-3">
+            <button onclick="window.switchSection('dashboard')" class="text-gray-400 hover:text-white mr-2 transition-colors" title="Back to Home"><i class="fas fa-arrow-left text-xl"></i></button>
+            <i class="fas fa-eye text-secondary text-xl"></i>
+            <h2 class="text-lg font-bold text-white">Vision Engine</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-4 space-y-6">
+            <div class="glass-panel p-6 relative overflow-hidden">
+              <div class="absolute top-0 left-0 w-full h-1 bg-secondary/50"></div>
+              <h3 class="text-sm font-bold text-white mb-4"><i class="fas fa-image mr-2 text-secondary"></i> Image Analysis</h3>
+              
+              <form id="vision-form" class="space-y-5">
+                <div class="space-y-2">
+                  <label class="text-xs font-medium text-gray-400 uppercase tracking-wide">Select Architecture</label>
+                  <div class="grid grid-cols-2 gap-3">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="model_type" value="resnet" class="peer hidden" checked>
+                      <div class="p-3 border border-white/10 rounded-lg text-center peer-checked:bg-secondary/20 peer-checked:border-secondary peer-checked:text-white text-gray-400 transition-all">
+                        <i class="fas fa-network-wired mb-1 text-lg"></i>
+                        <div class="text-xs font-bold">ResNet 50</div>
+                        <div class="text-[9px] opacity-70">High Accuracy</div>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="model_type" value="mobilenet" class="peer hidden">
+                      <div class="p-3 border border-white/10 rounded-lg text-center peer-checked:bg-primary/20 peer-checked:border-primary peer-checked:text-white text-gray-400 transition-all">
+                        <i class="fas fa-mobile-alt mb-1 text-lg"></i>
+                        <div class="text-xs font-bold">MobileNet</div>
+                        <div class="text-[9px] opacity-70">Ultra Fast</div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+                <div class="space-y-1.5 border border-secondary/20 p-3 rounded-lg bg-secondary/5">
+                  <label class="text-xs font-bold text-secondary">Training Dataset (.zip) (REQUIRED)</label>
+                  <input type="file" name="model" id="vision-model-upload" accept=".zip" required class="input-field text-sm border-secondary/30">
+                  <p class="text-[10px] text-gray-400 mt-1">Upload your zip dataset. The model will learn from this before inference.</p>
+                </div>
+                
+                <div class="space-y-1.5 border border-white/10 p-3 rounded-lg bg-white/5">
+                  <label class="text-xs font-bold text-gray-300">Input Image (Required)</label>
+                  <input type="file" name="image" id="image-upload" accept="image/*" required class="input-field text-sm">
+                </div>
+
+                <div class="flex gap-2 mt-4">
+                  <button type="submit" id="vision-btn" class="btn-primary flex-[2] flex items-center justify-center py-2.5">
+                    <div id="vision-btn-spinner" class="spinner mr-2 hidden"></div>
+                    <i class="fas fa-bolt mr-2"></i> <span id="vision-btn-text">Analyze</span>
+                  </button>
+                  <button type="button" id="vision-cancel-btn" class="btn-danger flex-1 hidden flex items-center justify-center py-2.5">
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col">
+            <div class="glass-panel flex-1 p-6 flex flex-col relative overflow-hidden min-h-[400px]">
+              <h3 class="text-sm font-bold text-white mb-4 border-b border-white/10 pb-2">Inference Result</h3>
+              
+              <div class="flex-1 flex flex-col md:flex-row gap-6">
+                <div class="flex-1 bg-[#050505] rounded-lg flex items-center justify-center overflow-hidden border border-white/5 p-2">
+                  <img id="vision-result-img" class="hidden max-h-64 object-contain">
+                  <p id="vision-placeholder" class="text-xs text-gray-500">Image Preview</p>
+                </div>
+                <div class="flex-1 bg-black/40 rounded-lg border border-white/10 p-4 font-mono text-sm text-gray-300">
+                  <div class="text-secondary mb-2 uppercase text-xs tracking-widest font-bold">Generated Output:</div>
+                  <div id="vision-caption-output" class="leading-relaxed">Waiting for inference...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE: SPEECH AI -->
+      <section id="speech-ai" class="app-section hidden max-w-5xl mx-auto space-y-6">
+        <div class="glass-panel p-4 px-6 flex items-center justify-between mb-6">
+          <div class="flex items-center gap-3">
+            <button onclick="window.switchSection('dashboard')" class="text-gray-400 hover:text-white mr-2 transition-colors" title="Back to Home"><i class="fas fa-arrow-left text-xl"></i></button>
+            <i class="fas fa-microphone text-primary text-xl"></i>
+            <h2 class="text-lg font-bold text-white">Speech Engine (Whisper)</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="glass-panel p-6 border-t-2 border-t-primary">
+            <h3 class="text-sm font-bold text-white mb-4">Audio Upload</h3>
+            <form id="whisper-form" class="space-y-4">
+              <div class="space-y-1.5 border border-primary/20 p-3 rounded-lg bg-primary/5">
+                <label class="text-xs font-bold text-primary">Audio Dataset (.zip) (REQUIRED)</label>
+                <input type="file" name="model" id="whisper-model-upload" accept=".zip" required class="input-field text-sm border-primary/30">
+                <p class="text-[10px] text-gray-400 mt-1">Upload your zip dataset containing csv and wav files.</p>
+              </div>
+              <div class="space-y-1.5">
+                <label class="text-xs font-medium text-gray-400">Audio File (.mp3, .wav) (Required)</label>
+                <input type="file" name="audio" accept="audio/*" required class="input-field text-sm">
+              </div>
+              
+              <div class="flex gap-2">
+                <button type="submit" id="whisper-btn" class="btn-primary flex-[2] py-2 text-sm">
+                  <div id="whisper-btn-spinner" class="spinner mr-2 hidden"></div>
+                  <i class="fas fa-play mr-2"></i> Transcribe Audio
+                </button>
+                <button type="button" id="whisper-cancel-btn" class="btn-danger flex-1 hidden text-sm">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass-panel p-6 border-t-2 border-t-secondary">
+            <h3 class="text-sm font-bold text-white mb-4">Transcription Output</h3>
+            <div class="bg-black/50 border border-white/5 rounded-lg p-4 h-[250px] overflow-y-auto text-sm text-gray-300 font-mono leading-relaxed relative" id="transcript-box">
+              <div id="whisper-placeholder" class="absolute inset-0 flex items-center justify-center text-gray-600 pointer-events-none">
+                Waiting for audio stream...
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE: LLM AI -->
+      <section id="llm-ai" class="app-section hidden max-w-5xl mx-auto space-y-6">
+        <div class="glass-panel p-4 px-6 flex items-center justify-between mb-2">
+          <div class="flex items-center gap-3">
+            <button onclick="window.switchSection('dashboard')" class="text-gray-400 hover:text-white mr-2 transition-colors" title="Back to Home"><i class="fas fa-arrow-left text-xl"></i></button>
+            <i class="fas fa-robot text-purple-400 text-xl"></i>
+            <h2 class="text-lg font-bold text-white">Language Engine (TinyLLaMA)</h2>
+          </div>
+        </div>
+        <div class="glass-panel p-4 mb-4">
+          <form id="llm-model-form">
+            <div class="flex items-end gap-4">
+               <div class="flex-1 space-y-1.5 border border-purple-500/20 p-3 rounded-lg bg-purple-500/5">
+                  <label class="text-xs font-bold text-purple-400">Trained Model (.zip) (REQUIRED)</label>
+                  <input type="file" id="llm-model-upload" accept=".zip" required class="input-field text-sm border-purple-500/30">
+                  <p class="text-[10px] text-gray-400 mt-1">Upload your trained model zip archive here before chatting.</p>
+               </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="glass-panel flex flex-col border border-purple-500/20 overflow-hidden h-[50vh] min-h-[400px]">
+          <div class="flex-1 p-6 overflow-y-auto space-y-5 bg-black/20" id="chat-history">
+            <div class="flex gap-4 items-start">
+              <div class="w-8 h-8 rounded-full bg-purple-500/20 border border-purple-500/30 flex-shrink-0 flex items-center justify-center text-purple-400">
+                <i class="fas fa-robot text-xs"></i>
+              </div>
+              <div class="chat-bubble ai shadow-[0_0_15px_rgba(168,85,247,0.05)] border-purple-500/20">
+                System online. LLM initialized and ready for prompts.
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 bg-[#050505] border-t border-white/5">
+            <div class="flex gap-2">
+                <form id="chat-form" class="flex flex-[4] gap-3 relative">
+                  <input type="text" id="chat-input" placeholder="Enter prompt for local inference..." class="input-field flex-1 bg-black/60 border-white/10 pl-4 pr-12 focus:border-purple-500" autocomplete="off" required>
+                  <button type="submit" id="chat-submit-btn" class="absolute right-3 top-2 text-purple-400 hover:text-purple-300 w-8 h-8 flex items-center justify-center">
+                    <i class="fas fa-paper-plane"></i>
+                  </button>
+                </form>
+                <button type="button" id="llm-cancel-btn" class="btn-danger flex-1 hidden items-center justify-center text-sm">
+                    Cancel
+                </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="/static/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+flask
+ultralytics
+opencv-python
+torch
+numpy
+transformers
+pillow
+openai-whisper
+accelerate
